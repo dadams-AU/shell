@@ -27,14 +27,14 @@ StyledRect {
 
         MaterialIcon {
             Layout.topMargin: Math.round(fontInfo.pointSize * 0.12)
-            text: "schedule"
+            text: "calendar_today"
             fontStyle: Tokens.font.icon.builders.medium.weight(title.font.weight).build()
         }
 
         StyledText {
             id: title
 
-            text: Tr.tr("Hourly forecast")
+            text: Tr.tr("Daily forecast")
             font: Tokens.font.title.medium
         }
     }
@@ -51,13 +51,13 @@ StyledRect {
         spacing: Tokens.spacing.small
 
         Repeater {
-            model: CUtils.clamp(Math.floor((layout.width + layout.spacing) / (Tokens.sizes.lock.forecastItemWidth + layout.spacing)), 0, Weather.hourlyForecast.length)
+            model: CUtils.clamp(Math.floor((layout.width + layout.spacing) / (Tokens.sizes.lock.forecastItemWidth + layout.spacing)), 0, Weather.forecast.length)
 
             ColumnLayout {
-                id: hour
+                id: day
 
                 required property int index
-                readonly property var cond: Weather.hourlyForecast[index]
+                readonly property var cond: Weather.forecast[index]
 
                 Layout.fillWidth: true
                 spacing: Tokens.spacing.extraSmall
@@ -66,7 +66,7 @@ StyledRect {
                     Layout.alignment: Qt.AlignHCenter
                     implicitSize: temp.implicitHeight + Tokens.padding.medium * 2
                     shape: MaterialShape.Cookie4Sided
-                    color: Qt.alpha(Colours.palette.primary, hour.index === 0 ? 1 : 0)
+                    color: Qt.alpha(Colours.palette.primary, day.index === 0 ? 1 : 0)
 
                     Behavior on color {
                         CAnim {}
@@ -76,29 +76,29 @@ StyledRect {
                         id: temp
 
                         anchors.centerIn: parent
-                        text: Weather.formatTemp(hour.cond.tempC, true)
-                        color: hour.index === 0 ? Colours.palette.onPrimary : Colours.palette.onSurface
+                        text: Weather.formatTemp(day.cond.maxTempC, true)
+                        color: day.index === 0 ? Colours.palette.onPrimary : Colours.palette.onSurface
                         font: Tokens.font.title.medium
                     }
                 }
 
                 MaterialIcon {
                     Layout.alignment: Qt.AlignHCenter
-                    text: hour.cond.icon
+                    text: day.cond.icon
                     color: Colours.palette.secondary
                     fontStyle: Tokens.font.icon.large
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
-                    text: Strings.percent(hour.cond.precipChance)
+                    text: Weather.formatTemp(day.cond.minTempC, true)
                     color: Colours.palette.primary
                 }
 
                 StyledText {
                     Layout.topMargin: Tokens.spacing.extraSmall
                     Layout.alignment: Qt.AlignHCenter
-                    text: hour.index === 0 ? Tr.trCtx("Now", "forecast column") : Tr.formatDateTime(new Date(hour.cond.timestamp.replace("T", " ")), Units.twelveHourClock ? "ha" : "hh:00")
+                    text: day.index === 0 ? Tr.trCtx("Today", "forecast column") : Tr.formatDateTime(new Date(day.cond.date), "ddd")
                     color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
