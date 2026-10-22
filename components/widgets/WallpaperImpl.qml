@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell.Services.UPower
 import Caelestia
 import Caelestia.Config
 import Caelestia.Multimedia
@@ -87,7 +88,7 @@ Item {
         id: live
 
         anchors.fill: parent
-        playing: PersistentState.wallpaperPlaying && root.playing
+        playing: PersistentState.wallpaperPlaying && root.playing && !UPower.onBattery
         unloadDelay: 10000
         animate: false
         layer.enabled: true
