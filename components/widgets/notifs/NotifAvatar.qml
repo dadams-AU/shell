@@ -205,13 +205,18 @@ Item {
 
         layer.enabled: root.shownIcon.endsWith("symbolic")
         layer.effect: Colouriser {
-            sourceColor: analyser.dominantColour
+            sourceColor: analyser.item?.dominantColour ?? "black"
             colorizationColor: root.iconColour
 
-            VisualAnalyser {
+            // See ColouredIcon: wait for the async load before asking the provider again
+            Loader {
                 id: analyser
 
-                source: fadeIcon.source
+                active: fadeIcon.status === Image.Ready
+
+                sourceComponent: VisualAnalyser {
+                    source: fadeIcon.source
+                }
             }
         }
     }

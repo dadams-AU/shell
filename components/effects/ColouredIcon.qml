@@ -13,13 +13,19 @@ IconImage {
 
     layer.enabled: true
     layer.effect: Colouriser {
-        sourceColor: analyser.dominantColour
+        sourceColor: analyser.item?.dominantColour ?? "black"
         colorizationColor: root.colour
 
-        VisualAnalyser {
+        // The icon provider is not thread-safe. Asking it for this icon while the async load
+        // is still in the pixmap reader thread crashes in QIcon::pixmap, so wait for the load.
+        Loader {
             id: analyser
 
-            source: root.source
+            active: root.status === Image.Ready
+
+            sourceComponent: VisualAnalyser {
+                source: root.source
+            }
         }
     }
 }
