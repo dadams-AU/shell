@@ -88,7 +88,7 @@ Item {
         id: live
 
         anchors.fill: parent
-        playing: PersistentState.wallpaperPlaying && root.playing && !UPower.onBattery
+        playing: PersistentState.wallpaperPlaying && root.playing && !(UPower.onBattery || UPower.displayDevice.state === UPowerDeviceState.Discharging)
         unloadDelay: 10000
         animate: false
         layer.enabled: true

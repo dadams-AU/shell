@@ -191,7 +191,7 @@ WlSessionLockSurface {
 
         Visual {
             source: Wallpapers.current
-            playing: PersistentState.wallpaperPlaying && !UPower.onBattery
+            playing: PersistentState.wallpaperPlaying && !(UPower.onBattery || UPower.displayDevice.state === UPowerDeviceState.Discharging)
         }
     }
 
